@@ -10,7 +10,7 @@ import {
 import { evaluateEscalationDecision } from "../hybridRelay";
 import { SAMPLE_MESSAGES } from "../../data/sampleMessages";
 
-describe("Scam Shield Local Triage, Redaction & Re-Hydration Engine", () => {
+describe("LureCheck Local Triage, Redaction & Re-Hydration Engine", () => {
   it("flags Fake Bank OTP as high risk and redacts OTP, account, name, and phone with 0 leaks", () => {
     const sample = SAMPLE_MESSAGES[1].text; // Fake Bank OTP
     const triage = runDeterministicScamTriage(sample);

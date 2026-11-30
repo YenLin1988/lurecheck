@@ -1,4 +1,4 @@
-# Scam Shield
+# LureCheck
 
 **Hybrid AI Suspicious Message Checker powered by Firebase AI Logic (Chrome Gemini Nano + Cloud Gemini), Firebase App Check, and Firebase Remote Config.**
 
@@ -10,7 +10,7 @@
 
 Suspicious SMS messages, direct messages, and emails often contain **both** scam tactics and sensitive personal details (names, phone numbers, package or bank account IDs, home addresses, and 6-digit OTP verification codes). Sending every everyday message straight to a cloud LLM wastes quota and exposes private messages unnecessarily—yet high-risk or novel scam scripts benefit from cloud-scale reasoning to explain the social-engineering playbook and safe next steps.
 
-**Scam Shield** uses **Firebase AI Logic** so on-device and cloud models each do the job only they should do:
+**LureCheck** uses **Firebase AI Logic** so on-device and cloud models each do the job only they should do:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -67,7 +67,7 @@ Suspicious SMS messages, direct messages, and emails often contain **both** scam
 
 Chrome's built-in Gemini Nano requires **Chrome Desktop 139+** in a **Secure Context** (`https://` or `http://localhost`).
 
-When Gemini Nano is unavailable (or when testing via `?demo_fallback=1`), Scam Shield **fails closed** and never silently sends unredacted text to the cloud:
+When Gemini Nano is unavailable (or when testing via `?demo_fallback=1`), LureCheck **fails closed** and never silently sends unredacted text to the cloud:
 
 1. Detects `checking` / `available` / `downloadable` / `downloading` / `unavailable` via `LanguageModel.availability()`.
 2. When `downloadable`, surfaces an **Initialize Gemini Nano** button calling `model.initializeDeviceModel()`.

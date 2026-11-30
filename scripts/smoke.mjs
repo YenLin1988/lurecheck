@@ -35,8 +35,8 @@ try {
   const res = await waitForServer();
   const html = await res.text();
   if (res.status !== 200) throw new Error(`Expected HTTP 200, got ${res.status}`);
-  if (!html.includes("Scam Shield")) {
-    throw new Error("Expected HTML to include 'Scam Shield'");
+  if (!html.includes("LureCheck")) {
+    throw new Error("Expected HTML to include 'LureCheck'");
   }
   const assetsDir = path.join(distDir, "assets");
   const jsFiles = fs.readdirSync(assetsDir).filter((f) => f.endsWith(".js"));
@@ -51,7 +51,7 @@ try {
     throw new Error("Live API key pattern detected in production bundle!");
   }
   console.log(
-    `smoke PASSED: HTTP 200 at ${URL}, Scam Shield + Firebase AI Logic hybrid modes verified in bundle (${jsFiles.length} JS asset(s)).`
+    `smoke PASSED: HTTP 200 at ${URL}, LureCheck + Firebase AI Logic hybrid modes verified in bundle (${jsFiles.length} JS asset(s)).`
   );
 } finally {
   server.kill("SIGTERM");

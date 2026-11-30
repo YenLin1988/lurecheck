@@ -1,10 +1,10 @@
 /**
- * Centralized English UI copy dictionary for Scam Shield.
+ * Centralized English UI copy dictionary for LureCheck.
  * Decoupled from business logic so Product Design can update final messaging
  * without touching Firebase AI Logic or hybrid pipeline code.
  */
 export const UI_COPY = {
-  brandName: "Scam Shield",
+  brandName: "LureCheck",
   brandTagline:
     "Hybrid AI Suspicious Message Checker · On-Device Chrome Gemini Nano + Cloud Gemini via Firebase AI Logic",
   onDeviceGuarantee: "On-device, never leaves your browser",

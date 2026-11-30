@@ -636,7 +636,7 @@ export function App() {
               <CheckCircle2 size={20} />
               <p>
                 When a message is flagged <strong>HIGH RISK</strong> or below the Remote Config
-                confidence threshold, Scam Shield redacts all PII on-device and escalates the
+                confidence threshold, LureCheck redacts all PII on-device and escalates the
                 tokenized message to Cloud Gemini for a tactic breakdown and safe next steps.
               </p>
             </div>
@@ -787,7 +787,7 @@ export function App() {
 
       <footer className="footer-note">
         <div>
-          <strong>Scam Shield</strong> · Apache-2.0 Open Source · Built with Firebase AI Logic, App
+          <strong>LureCheck</strong> · Apache-2.0 Open Source · Built with Firebase AI Logic, App
           Check &amp; Remote Config for #BuildHybridAI 2026.
         </div>
         <div style={{ marginTop: 4 }}>{UI_COPY.footerDisclaimer}</div>

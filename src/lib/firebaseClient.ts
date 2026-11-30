@@ -26,7 +26,7 @@ import type {
   RuntimeFirebaseConfig,
 } from "../types";
 
-const SESSION_CONFIG_KEY = "scam_shield_runtime_firebase_config_v1";
+const SESSION_CONFIG_KEY = "lurecheck_runtime_firebase_config_v1";
 
 export const DEFAULT_REMOTE_CONFIG: RemoteConfigSnapshot = {
   source: "default",
@@ -34,7 +34,7 @@ export const DEFAULT_REMOTE_CONFIG: RemoteConfigSnapshot = {
   cloudEscalationConfidenceThreshold: 0.78,
   maxInputChars: 6000,
   useLimitedUseAppCheck: false,
-  promptVersion: "scam-shield-v1.0-en",
+  promptVersion: "lurecheck-v1.0-en",
 };
 
 declare global {
@@ -248,7 +248,7 @@ export async function initFirebaseRuntime(forceReinit = false): Promise<Firebase
   const config = getEffectiveFirebaseConfig();
   const isCloudConfigured = config !== null;
 
-  const appName = `scam-shield-${Date.now()}`;
+  const appName = `lurecheck-${Date.now()}`;
   const app = initializeApp(
     config
       ? {
@@ -262,7 +262,7 @@ export async function initFirebaseRuntime(forceReinit = false): Promise<Firebase
       : {
           apiKey: "local-only-on-device-placeholder",
           authDomain: "local-only.firebaseapp.com",
-          projectId: "local-only-scam-shield",
+          projectId: "local-only-lurecheck",
           appId: "1:000000000000:web:localonly000000000000",
         },
     appName
@@ -302,7 +302,7 @@ export async function initFirebaseRuntime(forceReinit = false): Promise<Firebase
         });
       }
     } catch (err) {
-      console.warn("[Scam Shield] App Check initialization warning:", err);
+      console.warn("[LureCheck] App Check initialization warning:", err);
     }
   }
 
@@ -351,7 +351,7 @@ export async function initFirebaseRuntime(forceReinit = false): Promise<Firebase
         promptVersion: promptVersionVal.asString() || DEFAULT_REMOTE_CONFIG.promptVersion,
       };
     } catch (err) {
-      console.warn("[Scam Shield] Remote Config fallback to offline defaults:", err);
+      console.warn("[LureCheck] Remote Config fallback to offline defaults:", err);
     }
   }
 
@@ -542,7 +542,7 @@ export function createCloudScamAnalysisModel(
     inCloudParams: {
       model: remoteConfig.cloudModelName,
       systemInstruction:
-        "You are Scam Shield's Cloud Deep Scam Analyst. You ONLY receive privacy-redacted suspicious messages containing placeholders like [PERSON_1], [PHONE_1], [ACCOUNT_1], [OTP_CODE_1], [ADDRESS_1]. NEVER invent personal information. Preserve placeholders verbatim whenever referencing redacted items so the browser can restore them locally. Explain the scam tactic in plain English, list concrete reasons why it is suspicious, and give actionable safe next steps (do not click links, verify via official channels, report to FTC/carrier/bank). Do not provide legal advice.",
+        "You are LureCheck's Cloud Deep Scam Analyst. You ONLY receive privacy-redacted suspicious messages containing placeholders like [PERSON_1], [PHONE_1], [ACCOUNT_1], [OTP_CODE_1], [ADDRESS_1]. NEVER invent personal information. Preserve placeholders verbatim whenever referencing redacted items so the browser can restore them locally. Explain the scam tactic in plain English, list concrete reasons why it is suspicious, and give actionable safe next steps (do not click links, verify via official channels, report to FTC/carrier/bank). Do not provide legal advice.",
       generationConfig: {
         temperature: 0.2,
         maxOutputTokens: 1200,

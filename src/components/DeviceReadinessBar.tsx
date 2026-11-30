@@ -121,7 +121,7 @@ export function DeviceReadinessBar({
           <div className="degradation-copy">
             <ShieldAlert size={18} className="icon-amber" />
             <div>
-              <strong>Graceful Degradation Active:</strong> {nanoReason} Scam Shield never
+              <strong>Graceful Degradation Active:</strong> {nanoReason} LureCheck never
               silently sends raw messages to the cloud. Choose your fallback mode:
             </div>
           </div>
